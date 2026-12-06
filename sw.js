@@ -1,4 +1,4 @@
-const VERSION = 'r6.3.55-ai-launch-row';
+const VERSION = 'r6.3.56-ai-floating-icons';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
