@@ -1,4 +1,4 @@
-const VERSION = 'r6.3.45-live-area-context';
+const VERSION = 'r6.3.46-live-external-search';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
