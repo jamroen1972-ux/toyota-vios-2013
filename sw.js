@@ -1,4 +1,4 @@
-const VERSION = 'r6.3.47-live-map-diagnostics';
+const VERSION = 'r6.3.48-live-map-post';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
