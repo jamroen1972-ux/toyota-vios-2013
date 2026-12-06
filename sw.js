@@ -1,4 +1,4 @@
-const VERSION = 'r6.3.39-live-consent-quota';
+const VERSION = 'r6.3.40-live-gps';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
