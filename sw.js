@@ -1,4 +1,4 @@
-const VERSION = 'r6.3.50-live-directions';
+const VERSION = 'r6.3.51-live-chat-directions';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
