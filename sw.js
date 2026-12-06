@@ -1,4 +1,4 @@
-const VERSION = 'r6.3.43-live-voice-lock';
+const VERSION = 'r6.3.44-live-location-voice';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
