@@ -1,4 +1,4 @@
-const VERSION = 'r6.3.41-live-gps-diagnostics';
+const VERSION = 'r6.3.42-live-nearby';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
