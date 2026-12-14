@@ -1,4 +1,4 @@
-const VERSION = 'r6.3.58-vehicle-age';
+const VERSION = 'maps-live-20261214';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
