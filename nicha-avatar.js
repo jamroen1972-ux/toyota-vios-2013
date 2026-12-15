@@ -1,7 +1,7 @@
 (()=>{
 const heading=document.querySelector('#ai .vios-chat-heading'),dialog=document.getElementById('aiSettingsDialog');if(!heading||!dialog)return;
 const titleNode=[...heading.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('ผู้ช่วย AI ViosCare'));
-const signature=document.createElement('span'),suffix=document.createElement('span'),titleWrap=document.createElement('span');signature.className='nicha-signature';suffix.textContent=' ผู้ช่วย ViosCare';titleWrap.className='nicha-title-wrap';titleWrap.append(signature,suffix);if(titleNode)titleNode.replaceWith(titleWrap);
+const signature=document.createElement('span'),suffix=document.createElement('span'),titleWrap=document.createElement('span');signature.className='nicha-signature';suffix.textContent=' ViosCare Assistant';titleWrap.className='nicha-title-wrap';titleWrap.append(signature,suffix);if(titleNode)titleNode.replaceWith(titleWrap);
 function syncTitle(){const name=document.getElementById('assistantName')?.value.trim();const enabled=document.getElementById('assistantOn')?.checked;signature.textContent=enabled&&name?name:'นิชา';}
 syncTitle();dialog.addEventListener('input',syncTitle);dialog.addEventListener('change',syncTitle);dialog.addEventListener('close',syncTitle);setInterval(syncTitle,1000);
 const style=document.createElement('style');style.textContent=`
