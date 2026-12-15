@@ -5,8 +5,8 @@ const signature=document.createElement('span'),suffix=document.createElement('sp
 function syncTitle(){const name=document.getElementById('assistantName')?.value.trim();const enabled=document.getElementById('assistantOn')?.checked;signature.textContent=enabled&&name?name:'นิชา';}
 syncTitle();dialog.addEventListener('input',syncTitle);dialog.addEventListener('change',syncTitle);dialog.addEventListener('close',syncTitle);setInterval(syncTitle,1000);
 const style=document.createElement('style');style.textContent=`
-@import url('https://fonts.googleapis.com/css2?family=Srisakdi:wght@700&display=swap');
-.nicha-title-wrap{min-width:0;line-height:1.35;overflow-wrap:anywhere}.nicha-signature{font-family:'Srisakdi',cursive;font-size:1.32em;font-weight:700;letter-spacing:0;}
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Srisakdi:wght@700&display=swap');
+.nicha-title-wrap{min-width:0;line-height:1.35;overflow-wrap:anywhere}.nicha-title-wrap{font-family:'Dancing Script','Srisakdi',cursive;font-size:1.32em;font-weight:700;letter-spacing:0}.nicha-signature{font:inherit}
 
 body.fixed-ai-chat{background:#101114;color:#eee}
 body.fixed-ai-chat #ai .vios-chat-shell{background:linear-gradient(145deg,#303238,#111216 65%);color:#eee;border:1px solid #41444b;border-radius:18px}
