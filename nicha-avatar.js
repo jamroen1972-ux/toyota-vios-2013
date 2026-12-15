@@ -1,5 +1,8 @@
 (()=>{
 const heading=document.querySelector('#ai .vios-chat-heading'),dialog=document.getElementById('aiSettingsDialog');if(!heading||!dialog)return;
+const titleNode=[...heading.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('ผู้ช่วย AI ViosCare'));
+function syncTitle(){const name=document.getElementById('assistantName')?.value.trim();const enabled=document.getElementById('assistantOn')?.checked;const title=(enabled&&name?name:'นิชา')+' • ผู้ช่วย ViosCare';if(titleNode&&titleNode.textContent!==title)titleNode.textContent=title;}
+syncTitle();dialog.addEventListener('input',syncTitle);dialog.addEventListener('change',syncTitle);dialog.addEventListener('close',syncTitle);setInterval(syncTitle,1000);
 const style=document.createElement('style');style.textContent=`
 body.fixed-ai-chat{background:#101114;color:#eee}
 body.fixed-ai-chat #ai .vios-chat-shell{background:linear-gradient(145deg,#303238,#111216 65%);color:#eee;border:1px solid #41444b;border-radius:18px}
@@ -7,8 +10,8 @@ body.fixed-ai-chat #ai .vios-chat-heading{color:#f3f4f6}
 body.fixed-ai-chat #ai .chatgpt-choices{background:linear-gradient(145deg,#3a3c43,#1b1d22);border-color:#51545b;box-shadow:none;color:#eee}
 body.fixed-ai-chat #ai .ai-launch-tile{color:#eee}
 body.fixed-ai-chat #ai #viosAiMessages{background:#e8edf2;border:1px solid #aebbc7}
-body.fixed-ai-chat #ai .vios-ai-bubble.user{background:#d6eaff!important;color:#17344c!important;border:1px solid #b6d2eb!important}
-body.fixed-ai-chat #ai .vios-ai-bubble.assistant{background:#fff1c4!important;color:#493b20!important;border:1px solid #e6d49b!important}
+body.fixed-ai-chat #ai .vios-ai-bubble.user{background:#b8dcfa!important;color:#17344c!important;border:1px solid #91bde0!important}
+body.fixed-ai-chat #ai .vios-ai-bubble.assistant{background:#ffe39a!important;color:#382c18!important;border:1px solid #d9b968!important}
 body.fixed-ai-chat #ai #viosAiQuestion{color:#fff}
 body.fixed-ai-chat #ai #viosAiQuestion::placeholder{color:#a8adb5}
 body.fixed-ai-chat #ai .vios-chat-controls{background:#22252b;color:#ddd}
