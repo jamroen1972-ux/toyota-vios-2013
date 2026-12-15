@@ -1,9 +1,13 @@
 (()=>{
 const heading=document.querySelector('#ai .vios-chat-heading'),dialog=document.getElementById('aiSettingsDialog');if(!heading||!dialog)return;
 const titleNode=[...heading.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('ผู้ช่วย AI ViosCare'));
-function syncTitle(){const name=document.getElementById('assistantName')?.value.trim();const enabled=document.getElementById('assistantOn')?.checked;const title=(enabled&&name?name:'นิชา')+' ผู้ช่วย ViosCare';if(titleNode&&titleNode.textContent!==title)titleNode.textContent=title;}
+const signature=document.createElement('span'),suffix=document.createElement('span'),titleWrap=document.createElement('span');signature.className='nicha-signature';suffix.textContent=' ผู้ช่วย ViosCare';titleWrap.className='nicha-title-wrap';titleWrap.append(signature,suffix);if(titleNode)titleNode.replaceWith(titleWrap);
+function syncTitle(){const name=document.getElementById('assistantName')?.value.trim();const enabled=document.getElementById('assistantOn')?.checked;signature.textContent=enabled&&name?name:'นิชา';}
 syncTitle();dialog.addEventListener('input',syncTitle);dialog.addEventListener('change',syncTitle);dialog.addEventListener('close',syncTitle);setInterval(syncTitle,1000);
 const style=document.createElement('style');style.textContent=`
+@import url('https://fonts.googleapis.com/css2?family=Srisakdi:wght@700&display=swap');
+.nicha-title-wrap{min-width:0;line-height:1.35;overflow-wrap:anywhere}.nicha-signature{font-family:'Srisakdi',cursive;font-size:1.32em;font-weight:700;letter-spacing:0;}
+
 body.fixed-ai-chat{background:#101114;color:#eee}
 body.fixed-ai-chat #ai .vios-chat-shell{background:linear-gradient(145deg,#303238,#111216 65%);color:#eee;border:1px solid #41444b;border-radius:18px}
 body.fixed-ai-chat #ai .vios-chat-heading{color:#f3f4f6}
