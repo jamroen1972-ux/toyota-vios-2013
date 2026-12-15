@@ -1,7 +1,7 @@
 (()=>{
 const heading=document.querySelector('#ai .vios-chat-heading'),dialog=document.getElementById('aiSettingsDialog');if(!heading||!dialog)return;
 const titleNode=[...heading.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('ผู้ช่วย AI ViosCare'));
-function syncTitle(){const name=document.getElementById('assistantName')?.value.trim();const enabled=document.getElementById('assistantOn')?.checked;const title=(enabled&&name?name:'นิชา')+' • ผู้ช่วย ViosCare';if(titleNode&&titleNode.textContent!==title)titleNode.textContent=title;}
+function syncTitle(){const name=document.getElementById('assistantName')?.value.trim();const enabled=document.getElementById('assistantOn')?.checked;const title=(enabled&&name?name:'นิชา')+' ผู้ช่วย ViosCare';if(titleNode&&titleNode.textContent!==title)titleNode.textContent=title;}
 syncTitle();dialog.addEventListener('input',syncTitle);dialog.addEventListener('change',syncTitle);dialog.addEventListener('close',syncTitle);setInterval(syncTitle,1000);
 const style=document.createElement('style');style.textContent=`
 body.fixed-ai-chat{background:#101114;color:#eee}
