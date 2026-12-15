@@ -6,9 +6,9 @@ body.fixed-ai-chat #ai .vios-chat-shell{background:linear-gradient(145deg,#30323
 body.fixed-ai-chat #ai .vios-chat-heading{color:#f3f4f6}
 body.fixed-ai-chat #ai .chatgpt-choices{background:linear-gradient(145deg,#3a3c43,#1b1d22);border-color:#51545b;box-shadow:none;color:#eee}
 body.fixed-ai-chat #ai .ai-launch-tile{color:#eee}
-body.fixed-ai-chat #ai #viosAiMessages{background:#17191e;border:1px solid #363940}
-body.fixed-ai-chat #ai .vios-ai-bubble.user{background:#263f57!important;color:#eef6ff!important;border:1px solid #405a72}
-body.fixed-ai-chat #ai .vios-ai-bubble.assistant{background:#303b38!important;color:#edf8f1!important;border:1px solid #485950}
+body.fixed-ai-chat #ai #viosAiMessages{background:#e8edf2;border:1px solid #aebbc7}
+body.fixed-ai-chat #ai .vios-ai-bubble.user{background:#d6eaff!important;color:#17344c!important;border:1px solid #b6d2eb!important}
+body.fixed-ai-chat #ai .vios-ai-bubble.assistant{background:#fff1c4!important;color:#493b20!important;border:1px solid #e6d49b!important}
 body.fixed-ai-chat #ai #viosAiQuestion{color:#fff}
 body.fixed-ai-chat #ai #viosAiQuestion::placeholder{color:#a8adb5}
 body.fixed-ai-chat #ai .vios-chat-controls{background:#22252b;color:#ddd}
