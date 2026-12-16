@@ -1,4 +1,4 @@
-const VERSION = 'R6.3.127';
+const VERSION = 'R6.3.128';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'vios-care-shell-' + encodeURIComponent(BASE.pathname) + '-';
 const CACHE = PREFIX + VERSION;
