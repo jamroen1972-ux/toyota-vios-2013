@@ -30,6 +30,26 @@ public class MainActivity extends Activity {
     if(uri.startsWith(HOME) && audio!=null && audio.length>0 && (video==null || video.length==0)) callback.grant(null,audio[0]); else callback.reject();
    }
   });
+  session.setNavigationDelegate(new GeckoSession.NavigationDelegate(){
+   @Override public GeckoResult<AllowOrDeny> onLoadRequest(GeckoSession s, LoadRequest request){
+    String raw=request.uri;
+    if(raw==null || !raw.startsWith("intent:")) return GeckoResult.fromValue(AllowOrDeny.ALLOW);
+    try{
+     android.net.Uri origin=android.net.Uri.parse(request.triggerUri==null?"":request.triggerUri);
+     if(!"https".equals(origin.getScheme()) || !"vioscare.jamroen1972.workers.dev".equals(origin.getHost()) || (origin.getPort()!=-1 && origin.getPort()!=443)) return GeckoResult.fromValue(AllowOrDeny.DENY);
+     android.content.Intent parsed=android.content.Intent.parseUri(raw,android.content.Intent.URI_INTENT_SCHEME);
+     android.net.Uri data=parsed.getData();
+     if(!"com.google.android.apps.maps".equals(parsed.getPackage()) || data==null) return GeckoResult.fromValue(AllowOrDeny.DENY);
+     boolean navigation="google.navigation".equals(data.getScheme()) && data.getSchemeSpecificPart().startsWith("q=");
+     boolean map="https".equals(data.getScheme()) && "maps.google.com".equals(data.getHost()) && "/maps".equals(data.getPath());
+     if(!navigation && !map) return GeckoResult.fromValue(AllowOrDeny.DENY);
+     android.content.Intent safe=new android.content.Intent(android.content.Intent.ACTION_VIEW,data);
+     safe.setPackage("com.google.android.apps.maps");
+     runOnUiThread(()->{try{startActivity(safe);}catch(android.content.ActivityNotFoundException e){android.widget.Toast.makeText(MainActivity.this,"ไม่พบ Google Maps กรุณาใช้ลิงก์สำรอง",android.widget.Toast.LENGTH_LONG).show();}});
+    }catch(Exception e){android.util.Log.w("ViosMaps","Native launch rejected",e);}
+    return GeckoResult.fromValue(AllowOrDeny.DENY);
+   }
+  });
   session.open(runtime); view.setSession(session); session.loadUri(HOME); immersive();
  }
  private void immersive(){getWindow().getDecorView().setSystemUiVisibility(5894);}
