@@ -20,6 +20,12 @@ public class MainActivity extends Activity {
     if(pending!=null){callback.reject();return;}
     pending=callback; requestPermissions(permissions,42);
    }
+   @Override public GeckoResult<Integer> onContentPermissionRequest(GeckoSession s, ContentPermission permission){
+    android.net.Uri uri=android.net.Uri.parse(permission.uri);
+    boolean trusted="https".equals(uri.getScheme()) && "vioscare.jamroen1972.workers.dev".equals(uri.getHost()) && (uri.getPort()==-1 || uri.getPort()==443);
+    if(permission.permission==PERMISSION_GEOLOCATION) return GeckoResult.fromValue(trusted ? ContentPermission.VALUE_ALLOW : ContentPermission.VALUE_DENY);
+    return GeckoResult.fromValue(ContentPermission.VALUE_PROMPT);
+   }
    @Override public void onMediaPermissionRequest(GeckoSession s,String uri,MediaSource[] video,MediaSource[] audio,MediaCallback callback){
     if(uri.startsWith(HOME) && audio!=null && audio.length>0 && (video==null || video.length==0)) callback.grant(null,audio[0]); else callback.reject();
    }
