@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.vioscare.gecko'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'com.vioscare.gecko'
+  minSdk 23
+  targetSdk 32
+  versionCode 1
+  versionName '1.0.0'
+ }
+}
+dependencies { implementation 'org.mozilla.geckoview:geckoview:128.0.20240704121409' }
