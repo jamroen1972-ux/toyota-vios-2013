@@ -1,14 +1,14 @@
 name: Vios K Gecko experimental APK
 on:
   push:
-    branches: ['experimental/vios-k-gecko']
+    branches: ['experimental/vios-k-gecko-native-maps']
     paths: ['android-gecko/**', '.github/workflows/gecko-experimental.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
-    if: github.ref == 'refs/heads/experimental/vios-k-gecko'
+    if: github.ref == 'refs/heads/experimental/vios-k-gecko-native-maps'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,6 @@ jobs:
         working-directory: android-gecko
       - uses: actions/upload-artifact@v4
         with:
-          name: Vios-K-Gecko-1.0.0-test
+          name: Vios-K-Gecko-1.0.1-native-maps
           path: android-gecko/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
