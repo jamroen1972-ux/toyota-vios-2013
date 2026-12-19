@@ -17,3 +17,12 @@
 - wrangler.toml: 
 
 ห้ามบันทึกค่าคีย์จริงหรือ token. ยังไม่ได้ตรวจ runtime secrets.
+
+## Verified API inventory (root source R6.3.159)
+- Supabase project endpoint: index.html and cloud.js, smart-memory.js, smart-youtube.js, nicha-avatar.js. Browser uses publishable key and authenticated access token; do not copy values into docs. Auth /auth/v1/token, logout; REST vios_care_data and vios_ai_profile. Edge functions vioscare-ai (chat), vioscare-live-token (ephemeral Gemini token), vioscare-weather, vioscare-maps-test, vioscare-youtube. Server secrets not accessible from inspected frontend; check Supabase dashboard and function source for exact provider key names.
+- Google Gemini API: Live WebSocket generativelanguage.googleapis.com, ephemeral token from vioscare-live-token. Chat backend provider/key configuration not verified. AI Studio https://aistudio.google.com/ .
+- Google Maps/Places: vioscare-maps-test backend and external Google Maps links; exact server key not verified. Google Cloud Console https://console.cloud.google.com/ .
+- YouTube: smart-youtube.js calls vioscare-youtube and YouTube player; verify server YouTube Data API key separately; Premium is account subscription not API key.
+- Open-Meteo forecast/geocoding and BigDataCloud reverse-geocode-client: direct public calls, no key passed in inspected code.
+- Browser Web Speech, Geolocation, Web Audio, WebSocket: no app API key, permissions required.
+- Cloudflare: wrangler.toml worker vioscare, assets ./cloudflare-public; files at that path returned 404 from GitHub. Deployment may generate assets elsewhere; inspect pipeline. Do not infer current production backend from root source. Cloudflare dashboard https://dash.cloudflare.com/ ; Supabase https://supabase.com/dashboard .
