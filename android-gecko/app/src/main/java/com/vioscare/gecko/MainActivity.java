@@ -50,9 +50,9 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.loadUri(HOME); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.2");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
- private void immersive(){getWindow().getDecorView().setSystemUiVisibility(5894);}
+ private void immersive(){getWindow().getDecorView().setSystemUiVisibility(4102);}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus) immersive();}
  @Override public void onRequestPermissionsResult(int code,String[] p,int[] results){
   super.onRequestPermissionsResult(code,p,results);
