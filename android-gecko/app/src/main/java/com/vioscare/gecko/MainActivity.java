@@ -11,6 +11,8 @@ import org.mozilla.geckoview.*;
 public class MainActivity extends Activity {
  private static GeckoRuntime runtime;
  private GeckoSession session;
+ private GeckoSession.PromptDelegate.FilePrompt filePrompt;
+ private GeckoResult<GeckoSession.PromptDelegate.PromptResponse> fileResult;
  private GeckoSession.PermissionDelegate.Callback pending;
  private static final String HOME="https://vioscare.jamroen1972.workers.dev/";
  @Override public void onCreate(Bundle state) {
@@ -35,6 +37,16 @@ public class MainActivity extends Activity {
    }
   });
   session.setPromptDelegate(new GeckoSession.PromptDelegate(){
+   @Override public GeckoResult<PromptResponse> onFilePrompt(GeckoSession s,FilePrompt p){
+    if(fileResult!=null)return GeckoResult.fromValue(p.dismiss());
+    GeckoResult<PromptResponse> result=new GeckoResult<>();
+    filePrompt=p;fileResult=result;
+    Intent picker=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+    if(p.mimeTypes!=null && p.mimeTypes.length>0){picker.setType(p.mimeTypes.length==1?p.mimeTypes[0]:"*/*");picker.putExtra(Intent.EXTRA_MIME_TYPES,p.mimeTypes);}
+    picker.putExtra(Intent.EXTRA_ALLOW_MULTIPLE,p.type==FilePrompt.Type.MULTIPLE);
+    try{startActivityForResult(picker,43);}catch(Exception e){filePrompt=null;fileResult=null;result.complete(p.dismiss());}
+    return result;
+   }
    @Override public GeckoResult<PromptResponse> onAlertPrompt(GeckoSession s,AlertPrompt p){
     GeckoResult<PromptResponse> result=new GeckoResult<>();
     new android.app.AlertDialog.Builder(MainActivity.this).setTitle(p.title).setMessage(p.message).setPositiveButton("ตกลง",(d,w)->result.complete(p.dismiss())).setOnCancelListener(d->result.complete(p.dismiss())).show();
@@ -103,13 +115,27 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.6");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.7");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
  private void immersive(){getWindow().getDecorView().setSystemUiVisibility(4102);}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus) immersive();}
  @Override public void onRequestPermissionsResult(int code,String[] p,int[] results){
   super.onRequestPermissionsResult(code,p,results);
   if(code==42 && pending!=null){boolean ok=results.length>0;for(int v:results)ok &= v==PackageManager.PERMISSION_GRANTED;if(ok)pending.grant();else pending.reject();pending=null;}
+ }
+ @Override protected void onActivityResult(int code,int status,Intent data){
+  super.onActivityResult(code,status,data);
+  if(code!=43||fileResult==null)return;
+  GeckoSession.PromptDelegate.FilePrompt p=filePrompt;
+  GeckoResult<GeckoSession.PromptDelegate.PromptResponse> result=fileResult;
+  filePrompt=null;fileResult=null;
+  try{
+   if(status!=RESULT_OK||data==null){result.complete(p.dismiss());return;}
+   java.util.ArrayList<android.net.Uri> uris=new java.util.ArrayList<>();
+   if(data.getClipData()!=null){for(int i=0;i<data.getClipData().getItemCount();i++)uris.add(data.getClipData().getItemAt(i).getUri());}
+   else if(data.getData()!=null)uris.add(data.getData());
+   if(uris.isEmpty())result.complete(p.dismiss());else result.complete(p.confirm(this,uris.toArray(new android.net.Uri[0])));
+  }catch(Exception e){result.complete(p.dismiss());}
  }
  @Override protected void onDestroy(){if(session!=null)session.close();super.onDestroy();}
 }
