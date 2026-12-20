@@ -137,3 +137,6 @@ User confirms Thai transcription accurate without music, poor with music; repeat
 
 ### R6.3.190 volume correction
 User reported 5% continuous Live attenuation made music inaudible even at requested 100%. Restore factor 1 while listening, factor .05 during assistant response and queued playback. User speech onset detection and acoustic echo isolation remain unresolved; no claim of ducking during user speech. Memory unchanged. Runtime/deployment pending.
+
+### R6.3.191 speech-onset ducking trial
+Adaptive microphone RMS threshold (two consecutive buffers), 2s hold, 5% duck during detected activity and AI playback, normal user volume otherwise. This is an energy heuristic, not speech/music separation; music may falsely trigger or quiet speech may be missed. Existing mic echo cancellation and memory unchanged. Deployment and device testing pending.
