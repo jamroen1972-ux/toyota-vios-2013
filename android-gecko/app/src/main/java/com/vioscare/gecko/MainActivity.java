@@ -34,6 +34,24 @@ public class MainActivity extends Activity {
     if(uri.startsWith(HOME) && audio!=null && audio.length>0 && (video==null || video.length==0)) callback.grant(null,audio[0]); else callback.reject();
    }
   });
+  session.setPromptDelegate(new GeckoSession.PromptDelegate(){
+   @Override public GeckoResult<PromptResponse> onAlertPrompt(GeckoSession s,AlertPrompt p){
+    GeckoResult<PromptResponse> result=new GeckoResult<>();
+    new android.app.AlertDialog.Builder(MainActivity.this).setTitle(p.title).setMessage(p.message).setPositiveButton("ตกลง",(d,w)->result.complete(p.dismiss())).setOnCancelListener(d->result.complete(p.dismiss())).show();
+    return result;
+   }
+   @Override public GeckoResult<PromptResponse> onButtonPrompt(GeckoSession s,ButtonPrompt p){
+    GeckoResult<PromptResponse> result=new GeckoResult<>();
+    new android.app.AlertDialog.Builder(MainActivity.this).setTitle(p.title).setMessage(p.message).setPositiveButton("ตกลง",(d,w)->result.complete(p.confirm(ButtonPrompt.Type.POSITIVE))).setNegativeButton("ยกเลิก",(d,w)->result.complete(p.confirm(ButtonPrompt.Type.NEGATIVE))).setOnCancelListener(d->result.complete(p.dismiss())).show();
+    return result;
+   }
+   @Override public GeckoResult<PromptResponse> onTextPrompt(GeckoSession s,TextPrompt p){
+    GeckoResult<PromptResponse> result=new GeckoResult<>();
+    EditText input=new EditText(MainActivity.this);input.setText(p.defaultValue);input.setSingleLine(true);
+    new android.app.AlertDialog.Builder(MainActivity.this).setTitle(p.title).setMessage(p.message).setView(input).setPositiveButton("ตกลง",(d,w)->result.complete(p.confirm(input.getText().toString()))).setNegativeButton("ยกเลิก",(d,w)->result.complete(p.dismiss())).setOnCancelListener(d->result.complete(p.dismiss())).show();
+    return result;
+   }
+  });
   session.setNavigationDelegate(new GeckoSession.NavigationDelegate(){
    @Override public GeckoResult<GeckoSession> onNewSession(GeckoSession s,String uri){
     android.net.Uri u=android.net.Uri.parse(uri==null?"":uri);
