@@ -174,3 +174,7 @@ Commit 7d081109352cbe0e899b8c7feec6db65d6149d1b updates shared native date picke
 
 ## R6.3.198 shared native time picker
 User confirmed R6.3.197 calendar appearance on device; fuel time field still showed native --:--. Approved shared 24-hour picker. Commit 6dd38e5f84bd5ee1f13f20fe30997d9fad4d4730 extends native-only picker to input[type=time], preserves HH:mm storage and input/change events, existing value or current local time on open, hour/minute wrap, current time, cancel, confirm and optional clear; validates via detached input. No native APK rebuild or audio/GPS/YouTube/memory changes. Cache bumped. Deployment and device QA pending; test save/reopen, cancel, clear, midnight and landscape.
+
+
+### R6.3.198 user acceptance — 2026-12-20
+User screenshot confirms the new 24-hour time picker is displayed on the actual device; after being asked to test adjustment, confirmation, saving and reopening, user reported normal operation. Treat this as user acceptance, not independent automated QA. Preserve the shared calendar and time picker unless a regression or explicit request occurs. Exact installed APK version and Cloudflare deployment logs were not independently verified.
