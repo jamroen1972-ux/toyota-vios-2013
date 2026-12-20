@@ -699,7 +699,7 @@ function choose(el){
  enhanced.add(el);
  const btn=document.createElement('button');btn.type='button';btn.style.cssText='width:100%;min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere';
  const refresh=()=>{btn.textContent=(el.tagName==='SELECT'?(el.selectedOptions[0]?.textContent||'เลือก'):el.value||'เลือกวันที่')+' ▾';btn.disabled=el.disabled;};
- el.after(btn);el.style.display='none';el.addEventListener('change',refresh);refresh();
+ el.after(btn);el.style.cssText+=';position:absolute;width:1px;height:1px;opacity:0;pointer-events:none';el.addEventListener('invalid',()=>btn.focus());el.addEventListener('change',refresh);refresh();
  btn.onclick=e=>{e.preventDefault();if(el.disabled)return;const d=document.createElement('dialog');d.style.cssText='width:min(90vw,420px);max-height:80vh;overflow:auto;background:#24272b;color:white;border-radius:16px;padding:16px';
  const add=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='display:block;width:100%;margin:6px 0;white-space:normal';b.onclick=fn;d.append(b);};
  const finish=v=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));refresh();d.close();};
