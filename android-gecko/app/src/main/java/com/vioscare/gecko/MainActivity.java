@@ -47,10 +47,17 @@ public class MainActivity extends Activity {
     if(raw==null) return GeckoResult.fromValue(AllowOrDeny.ALLOW);
     android.net.Uri incoming=android.net.Uri.parse(raw);
     boolean directions="https".equals(incoming.getScheme()) && "www.google.com".equals(incoming.getHost()) && (incoming.getPort()==-1 || incoming.getPort()==443) && "/maps/dir/".equals(incoming.getPath()) && "1".equals(incoming.getQueryParameter("api")) && "navigate".equals(incoming.getQueryParameter("dir_action"));
-    if(!directions && !raw.startsWith("intent:")) return GeckoResult.fromValue(AllowOrDeny.ALLOW);
+    if(!directions && !raw.startsWith("intent:") && !"tel".equals(incoming.getScheme())) return GeckoResult.fromValue(AllowOrDeny.ALLOW);
     try{
      android.net.Uri origin=android.net.Uri.parse(request.triggerUri==null?"":request.triggerUri);
      if(!"https".equals(origin.getScheme()) || !"vioscare.jamroen1972.workers.dev".equals(origin.getHost()) || (origin.getPort()!=-1 && origin.getPort()!=443)) return GeckoResult.fromValue(AllowOrDeny.DENY);
+     if("tel".equals(incoming.getScheme())){
+      String number=incoming.getSchemeSpecificPart();
+      if(number!=null && number.matches("[+0-9 ()-]{3,32}")){
+       runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_DIAL,android.net.Uri.fromParts("tel",number,null)));}catch(android.content.ActivityNotFoundException e){Toast.makeText(MainActivity.this,"ไม่พบแอปโทรศัพท์",Toast.LENGTH_LONG).show();}});
+      }
+      return GeckoResult.fromValue(AllowOrDeny.DENY);
+     }
      android.net.Uri data;
      if(directions){
       String dest=incoming.getQueryParameter("destination");
@@ -78,7 +85,7 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.5");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.6");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
  private void immersive(){getWindow().getDecorView().setSystemUiVisibility(4102);}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus) immersive();}
