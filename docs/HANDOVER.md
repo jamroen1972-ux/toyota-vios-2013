@@ -119,3 +119,6 @@ Commit 63528172073929b5f84a28c507609fc32d3ab261 fixes R182 fallback incorrectly 
 
 ### Report fallback R6.3.184
 1.0.8 build #42 succeeded per user screenshot. Main f0e52c10282c16ccd04d36ea9973876a7f11e000 preserves PWA popup print and routes native report to HTML download using existing report filters. This is HTML, not PDF; native PDF/printing and blob download runtime remain unverified. No new APK needed for this web-only change. No memory changes.
+
+### R6.3.185 media checkpoint
+YouTube 19c641488035d61ea77aab4b348ddcd5d5bb8319 verifies pause/resume state, removes explicit native-only hidden pause, preserves PWA pause and BFCache player. Main expands existing Maps Live reconnect UA from 3/4/5 to 3-9 and refreshes script query. Runtime, OS background restrictions, memory parity and destination verification remain untested. No memory schema changes.
