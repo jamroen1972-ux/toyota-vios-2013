@@ -101,3 +101,6 @@ Native Gradle commit d225c6c102d7ebb5020766726654eea7c36ab1c2 sets versionCode 7
 
 ### R6.3.182 global form fallback checkpoint
 Main commits 5095b354d86f79d832c5c8cd5a9b51a4737b6124 and 72feeb18c75236ba7d4e157b2d9e47b5cc798e6c add native-UA-only in-page select and date fallback for dynamic forms; dates currently use validated ISO Gregorian text, not full calendar. SW dd967d8c15c43f5b9d9fce16683c5bdc1a5aec1c. Static inventory 29 date markup matches, 22 select tags, 4 file inputs, not exhaustive runtime inventory. Runtime validation, accessibility, label behavior and dynamic refresh need testing. File picker/download/share/print, permanent signing, updater, bottom navigation and remaining acceptance backlog still open. Do not distribute intermediate APK.
+
+### Release workflow checkpoint
+Native branch b6a75b1918e445bf6dfe05d88c5f3dce7ba02437 changes workflow to assembleRelease, requires VIOS_KEYSTORE_BASE64 and password/alias secrets, verifies APK with apksigner before upload. No secrets provisioned or verified; build expected to fail if missing. No release artifact authorized until remaining acceptance backlog is complete. User must provision a permanent keystore securely; do not commit key material. Existing 1.0.5 remains installed.
