@@ -26,10 +26,27 @@ jobs:
         run: |
           mkdir -p android-gecko/app/src/main/res/mipmap-xxxhdpi
           cp icon-192.png android-gecko/app/src/main/res/mipmap-xxxhdpi/vioscare.png
-      - run: gradle --no-daemon :app:assembleDebug
+      - name: Prepare permanent signing key
+        env:
+          KEY_B64: ${{ secrets.VIOS_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEY_B64" || { echo "Permanent signing key missing"; exit 1; }
+          printf '%s' "$KEY_B64" | base64 --decode > "$RUNNER_TEMP/vios-release.jks"
+          chmod 600 "$RUNNER_TEMP/vios-release.jks"
+      - run: gradle --no-daemon :app:assembleRelease
+        env:
+          VIOS_KEYSTORE_PATH: ${{ runner.temp }}/vios-release.jks
+          VIOS_KEYSTORE_PASSWORD: ${{ secrets.VIOS_KEYSTORE_PASSWORD }}
+          VIOS_KEY_ALIAS: ${{ secrets.VIOS_KEY_ALIAS }}
+          VIOS_KEY_PASSWORD: ${{ secrets.VIOS_KEY_PASSWORD }}
         working-directory: android-gecko
+      - name: Verify APK signature
+        run: |
+          for apk in android-gecko/app/build/outputs/apk/release/*.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$apk" || exit 1
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: Vios-K-Gecko-1.0.5
-          path: android-gecko/app/build/outputs/apk/debug/*.apk
+          name: ViosCare-1.0.6-signed
+          path: android-gecko/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
