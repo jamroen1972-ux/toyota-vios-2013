@@ -11,21 +11,12 @@ import org.mozilla.geckoview.*;
 public class MainActivity extends Activity {
  private static GeckoRuntime runtime;
  private GeckoSession session;
- private boolean backgroundRequested=false;
- private final BroadcastReceiver stopReceiver=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){backgroundRequested=false;finish();}};
  private GeckoSession.PermissionDelegate.Callback pending;
  private static final String HOME="https://vioscare.jamroen1972.workers.dev/";
  @Override public void onCreate(Bundle state) {
   super.onCreate(state);
   GeckoView view=new GeckoView(this);
-  FrameLayout root=new FrameLayout(this);
-  root.addView(view,new FrameLayout.LayoutParams(-1,-1));
-  Button bg=new Button(this);bg.setText("BG");bg.setContentDescription("เปิดหรือปิดโหมดเบื้องหลัง");
-  FrameLayout.LayoutParams bp=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.RIGHT);root.addView(bg,bp);
-  setContentView(root);
-  registerReceiver(stopReceiver,new IntentFilter(BackgroundService.STOP));
-  bg.setOnClickListener(v->{if(backgroundRequested){backgroundRequested=false;stopService(new Intent(this,BackgroundService.class));bg.setText("BG");return;}
-   new android.app.AlertDialog.Builder(this).setTitle("โหมดเบื้องหลังทดลอง").setMessage("อนุญาตให้ Live และเสียงที่เปิดอยู่ทำงานเมื่อสลับแอป โดยมีการแจ้งเตือน หยุดได้จากปุ่ม BG หรือการแจ้งเตือน").setNegativeButton("ยกเลิก",null).setPositiveButton("เปิด",(d,w)->{try{Intent i=new Intent(this,BackgroundService.class);if(Build.VERSION.SDK_INT>=26)startForegroundService(i);else startService(i);backgroundRequested=true;bg.setText("BG ON");}catch(Exception e){Toast.makeText(this,"เปิดโหมดเบื้องหลังไม่ได้",Toast.LENGTH_LONG).show();}}).show();});
+  setContentView(view);
   if(runtime==null) runtime=GeckoRuntime.create(getApplicationContext());
   session=new GeckoSession();
   session.setPermissionDelegate(new GeckoSession.PermissionDelegate(){
@@ -87,7 +78,7 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.4");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.5");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
  private void immersive(){getWindow().getDecorView().setSystemUiVisibility(4102);}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus) immersive();}
@@ -95,7 +86,5 @@ public class MainActivity extends Activity {
   super.onRequestPermissionsResult(code,p,results);
   if(code==42 && pending!=null){boolean ok=results.length>0;for(int v:results)ok &= v==PackageManager.PERMISSION_GRANTED;if(ok)pending.grant();else pending.reject();pending=null;}
  }
- @Override protected void onResume(){super.onResume();if(session!=null)session.setActive(true);}
- @Override protected void onStop(){super.onStop();if(backgroundRequested&&session!=null)session.setActive(true);}
- @Override protected void onDestroy(){unregisterReceiver(stopReceiver);stopService(new Intent(this,BackgroundService.class));if(session!=null)session.close();super.onDestroy();}
+ @Override protected void onDestroy(){if(session!=null)session.close();super.onDestroy();}
 }
