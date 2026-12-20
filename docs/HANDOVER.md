@@ -134,3 +134,6 @@ Commit 53ef3b7c1fe07992905380d1a3366055da323e86 adds conservative Thai transcrip
 
 ### R6.3.189 audio isolation trial
 User confirms Thai transcription accurate without music, poor with music; repeat request works. Reduce Live listening music to 5% of user volume, mute during AI response, restore on stop; effective zero uses player mute. No memory or microphone changes. This is a conservative attenuation trial, not verified echo cancellation; runtime/deployment pending.
+
+### R6.3.190 volume correction
+User reported 5% continuous Live attenuation made music inaudible even at requested 100%. Restore factor 1 while listening, factor .05 during assistant response and queued playback. User speech onset detection and acoustic echo isolation remain unresolved; no claim of ducking during user speech. Memory unchanged. Runtime/deployment pending.
