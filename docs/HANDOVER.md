@@ -178,3 +178,7 @@ User confirmed R6.3.197 calendar appearance on device; fuel time field still sho
 
 ### R6.3.198 user acceptance — 2026-12-20
 User screenshot confirms the new 24-hour time picker is displayed on the actual device; after being asked to test adjustment, confirmation, saving and reopening, user reported normal operation. Treat this as user acceptance, not independent automated QA. Preserve the shared calendar and time picker unless a regression or explicit request occurs. Exact installed APK version and Cloudflare deployment logs were not independently verified.
+
+
+## Native 1.0.10 navigation ghost experiment
+User approved removing noninteractive bottom Android navigation symbols. Root cause not confirmed. Experimental native branch commit 37b3ebc270c787f40a1f5391131a43b6a4d40c6c uses WindowInsetsController on API30+, legacy immersive flags below, reapplies on resume and focus; UA compatibility deliberately remains 1.0.9 (8b443757b155321db8f373d10eb8357abe8197ef) because R6.3.198 reconnect regex excludes 1.0.10. Gradle versionCode11/name1.0.10 and debug artifact label head 95d98fd0197a36f2349f779b04b458e817cede1f. Web unchanged. Build and device QA pending; verify bottom symbols, swipe recovery, back/home, keyboard, Maps return and Live reconnect. Temporary debug signing; back up before installation and do not uninstall if signature mismatch without migration plan.
