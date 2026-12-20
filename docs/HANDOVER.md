@@ -113,3 +113,6 @@ Commit 63528172073929b5f84a28c507609fc32d3ab261 fixes R182 fallback incorrectly 
 
 ### Incremental APK releases approved
 1.0.6 debug build #36 run 50608647364 succeeded (user screenshot), runtime untested. User approved temporary signing and incremental builds, preserve previous artifact. 1.0.7 adds central Gecko FilePrompt ACTION_OPEN_DOCUMENT, MIME/multiple selection and activity result handling (81a09797b375b0e1d6b2482d62ba17bdc243b352), version/workflow 64093d0bff2795c63ccf2cd748042e0b103f1b4d. Build/runtime pending. Downloads/share, memory, navigation, update and permanent signing remain open. Backup local data before uninstall; do not assume cloud covers all memory.
+
+### 1.0.8 download checkpoint
+1.0.7 #39 succeeded per user screenshot. Native 1.0.8 commit 382047bc2fc56fa3a9b2bb026911357706c3f456 adds ContentDelegate external response, ACTION_CREATE_DOCUMENT, stream copy, open/share dialog after successful write. Build head d9f4ffcb3e21a5e28adcfaa83d85250f2fa5fc53. Blob callback, PDF generation/print, cancellation/partial files, actual device tests remain unverified. No memory schema changes. Temporary debug signing remains.
