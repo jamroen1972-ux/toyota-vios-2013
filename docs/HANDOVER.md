@@ -35,3 +35,6 @@ Lab deployment fixed by adding live-maps-lab.html to cloudflare-build.mjs (bc3ce
 
 ## R6.3.177 — PWA cache diagnostic
 Owner confirmed R176 Live opens native Maps directly when launched through ChatGPT link and returns with PiP; installed icon still shows intermediate Maps Go page. Manifest standalone unchanged. SW only handles same-origin GET, not external Maps. Updated SW cache version R160 to R177 (8993ce7d78a550b1878c8ef6f7f40450031260b8), app version only (5c1f9a9f45a7f3c0e817fd4ab87512d20b52ccc6). Existing activation removes old shell caches only, no user data reset. Cache mismatch not proven causal. Deployment and installed PWA retest pending.
+
+## Successful owner test — 2026-12-20 07:42 local
+After recommendation to uninstall/reinstall the installed PWA from the original production URL, owner reported success and supplied screenshots showing native Google Maps active navigation (46 km, 36 min) and PiP over ViosCare with Live ready. Exact reinstall steps and displayed version were not independently verified. Keep R6.3.177 as current candidate stable checkpoint; no further Maps changes requested. Evidence supports installed-PWA state/context as a possible contributor, not a proven root cause. Retest head unit separately. Preserve Lab and prior rollback history.
