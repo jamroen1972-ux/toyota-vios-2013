@@ -11,6 +11,8 @@ import org.mozilla.geckoview.*;
 public class MainActivity extends Activity {
  private static GeckoRuntime runtime;
  private GeckoSession session;
+ private WebResponse pendingDownload;
+ private String downloadMime;
  private GeckoSession.PromptDelegate.FilePrompt filePrompt;
  private GeckoResult<GeckoSession.PromptDelegate.PromptResponse> fileResult;
  private GeckoSession.PermissionDelegate.Callback pending;
@@ -34,6 +36,21 @@ public class MainActivity extends Activity {
    }
    @Override public void onMediaPermissionRequest(GeckoSession s,String uri,MediaSource[] video,MediaSource[] audio,MediaCallback callback){
     if(uri.startsWith(HOME) && audio!=null && audio.length>0 && (video==null || video.length==0)) callback.grant(null,audio[0]); else callback.reject();
+   }
+  });
+  session.setContentDelegate(new GeckoSession.ContentDelegate(){
+   @Override public void onExternalResponse(GeckoSession s,WebResponse response){
+    if(response.body==null)return;
+    if(pendingDownload!=null){try{response.body.close();}catch(Exception ignored){}return;}
+    String mime=response.headers.get("content-type");
+    if(mime==null)mime="application/octet-stream";
+    mime=mime.split(";")[0].trim();
+    String disposition=response.headers.get("content-disposition");
+    String name="vioscare-"+System.currentTimeMillis()+("application/pdf".equals(mime)?".pdf":"application/json".equals(mime)?".json":".bin");
+    if(disposition!=null){java.util.regex.Matcher m=java.util.regex.Pattern.compile("filename=\\\"?([^\\\";]+)").matcher(disposition);if(m.find())name=m.group(1).trim().replaceAll("[^a-zA-Z0-9._-]","_");}
+    pendingDownload=response;downloadMime=mime;
+    try{startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(mime).putExtra(Intent.EXTRA_TITLE,name),44);}
+    catch(Exception e){pendingDownload=null;try{response.body.close();}catch(Exception ignored){}Toast.makeText(MainActivity.this,"ไม่สามารถเปิดหน้าบันทึกไฟล์",Toast.LENGTH_LONG).show();}
    }
   });
   session.setPromptDelegate(new GeckoSession.PromptDelegate(){
@@ -115,7 +132,7 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.7");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.8");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
  private void immersive(){getWindow().getDecorView().setSystemUiVisibility(4102);}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus) immersive();}
@@ -125,6 +142,19 @@ public class MainActivity extends Activity {
  }
  @Override protected void onActivityResult(int code,int status,Intent data){
   super.onActivityResult(code,status,data);
+  if(code==44){
+   WebResponse response=pendingDownload;String mime=downloadMime;pendingDownload=null;
+   if(response==null)return;
+   if(status!=RESULT_OK||data==null||data.getData()==null){try{response.body.close();}catch(Exception ignored){}return;}
+   android.net.Uri uri=data.getData();
+   new Thread(()->{
+    try(java.io.InputStream in=response.body;java.io.OutputStream out=getContentResolver().openOutputStream(uri,"w")){
+     if(out==null)throw new java.io.IOException("No output stream");
+     byte[] buffer=new byte[65536];int n;while((n=in.read(buffer))!=-1)out.write(buffer,0,n);
+    }catch(Exception e){runOnUiThread(()->Toast.makeText(this,"บันทึกไฟล์ไม่สำเร็จ",Toast.LENGTH_LONG).show());return;}
+    runOnUiThread(()->new android.app.AlertDialog.Builder(this).setTitle("บันทึกไฟล์สำเร็จ").setMessage("ไฟล์อยู่ในตำแหน่งที่คุณเลือก").setPositiveButton("เปิดไฟล์",(d,w)->{try{startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri,mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));}catch(Exception e){Toast.makeText(this,"ไม่พบแอปเปิดไฟล์",Toast.LENGTH_LONG).show();}}).setNeutralButton("แชร์",(d,w)->{Intent share=new Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM,uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);startActivity(Intent.createChooser(share,"แชร์ไฟล์"));}).setNegativeButton("ปิด",null).show());
+   }).start();return;
+  }
   if(code!=43||fileResult==null)return;
   GeckoSession.PromptDelegate.FilePrompt p=filePrompt;
   GeckoResult<GeckoSession.PromptDelegate.PromptResponse> result=fileResult;
