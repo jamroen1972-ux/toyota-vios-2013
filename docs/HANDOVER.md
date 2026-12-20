@@ -38,3 +38,7 @@ Owner confirmed R176 Live opens native Maps directly when launched through ChatG
 
 ## Successful owner test — 2026-12-20 07:42 local
 After recommendation to uninstall/reinstall the installed PWA from the original production URL, owner reported success and supplied screenshots showing native Google Maps active navigation (46 km, 36 min) and PiP over ViosCare with Live ready. Exact reinstall steps and displayed version were not independently verified. Keep R6.3.177 as current candidate stable checkpoint; no further Maps changes requested. Evidence supports installed-PWA state/context as a possible contributor, not a proven root cause. Retest head unit separately. Preserve Lab and prior rollback history.
+
+
+## 2026-12-20 — Live Maps Lab 2
+User reported intermittent Maps web/upgrade prompts again, including standalone Lab and direct ChatGPT Maps links. Toggling supported links and restarting temporarily helped; root cause remains unconfirmed. Approved Lab-only experiment commit 4fff9409c92efc6ed8553fa52edb4cb6597f7e3b: retains HTTPS self/blank, adds explicit Android Maps intent and google.navigation URI, remembers mode in sessionStorage. Manual and Live dispatch share selected method. Browser may block external protocols without user activation. No changes to main R6.3.177. Cloudflare deployment and device results not yet verified. Test each method while parked, stop navigation between attempts; record prompts and whether direct navigation succeeds.
