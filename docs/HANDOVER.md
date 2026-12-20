@@ -107,3 +107,6 @@ Native branch b6a75b1918e445bf6dfe05d88c5f3dce7ba02437 changes workflow to assem
 
 ### Staged completion plan (user requested)
 Resume existing code, no restart or repeated approvals. Stage 1: verify/fix global form fallback, proper calendar, dynamic selects and repair history controls. Stage 2: native file picker and tel links. Stage 3: actual download persistence, JSON/PDF/AI export, share/open confirmation. Stage 4: navigation ghost/insets, YouTube and Live regressions, shared alerts/memory and destination verification. Stage 5: permanent signing secret provisioning, updater, version/cache checks, build and device acceptance. No intermediate APK delivery; preserve existing data and package. Mark each stage complete only with evidence; distinguish code changes, build and runtime tests. All prior acceptance items remain in scope.
+
+### Stage 1 calendar correction
+Commit 63528172073929b5f84a28c507609fc32d3ab261 fixes R182 fallback incorrectly inserted into print HTML template, relocates to actual document end, adds Thai month/Buddhist year calendar with ISO Gregorian storage and min/max checks, dynamic select refresh and detached control cleanup. Not runtime tested; repair history and all form acceptance still open. No APK delivery.
