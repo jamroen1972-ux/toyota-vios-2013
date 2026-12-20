@@ -146,3 +146,7 @@ User reported repeated music volume oscillation and bottom-screen stutter in 191
 
 ### R6.3.193 approved manual music volume
 User approved normal music during listening, 50% of selected base volume during Nicha speech, 500ms stepped restoration, no mic-trigger ducking. Existing base volume commands retained; failure message distinguishes base from actual output. No memory changes. Mic/music isolation remains separate unresolved issue; deployment/device test pending.
+
+
+## R6.3.194 audio capture comparison
+User confirmed Drama Chat V13 can converse with music. Compared drama-chat-v13 src/app.js capture with ViosCare R6.3.193. Commit 20a547f80f651560aa5092d4132e44861ffededb changes buffer 4096→2048, averages input samples for PCM16k, skips capture frames when WebSocket backlog exceeds 262144 bytes. Preserves existing mic constraints, assistant speaking mute, 50% ducking, memory and data. No APK changes. Runtime/deploy not verified; music interference and command routing remain open. Test same device/song with Live on/off and Thai speech; do not claim echo separation solved.
