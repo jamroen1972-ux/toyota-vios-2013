@@ -136,9 +136,22 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.9");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.10");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
- private void immersive(){View decor=getWindow().getDecorView();if(decor.getSystemUiVisibility()!=4102)decor.setSystemUiVisibility(4102);}
+ private void immersive(){
+  if(Build.VERSION.SDK_INT>=30){
+   android.view.WindowInsetsController controller=getWindow().getInsetsController();
+   if(controller!=null){
+    controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+    controller.hide(android.view.WindowInsets.Type.systemBars());
+    return;
+   }
+  }
+  View decor=getWindow().getDecorView();
+  int flags=View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION;
+  if(decor.getSystemUiVisibility()!=flags)decor.setSystemUiVisibility(flags);
+ }
+ @Override protected void onResume(){super.onResume();immersive();}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus) immersive();}
  @Override public void onRequestPermissionsResult(int code,String[] p,int[] results){
   super.onRequestPermissionsResult(code,p,results);
