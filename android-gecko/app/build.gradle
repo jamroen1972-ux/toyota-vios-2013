@@ -2,12 +2,28 @@ plugins { id 'com.android.application' }
 android {
  namespace 'com.vioscare.gecko'
  compileSdk 35
+ def keyPath = System.getenv('VIOS_KEYSTORE_PATH')
+ signingConfigs {
+  if (keyPath) {
+   release {
+    storeFile file(keyPath)
+    storePassword System.getenv('VIOS_KEYSTORE_PASSWORD')
+    keyAlias System.getenv('VIOS_KEY_ALIAS')
+    keyPassword System.getenv('VIOS_KEY_PASSWORD')
+   }
+  }
+ }
+ buildTypes {
+  release {
+   if (keyPath) signingConfig signingConfigs.release
+  }
+ }
  defaultConfig {
   applicationId 'com.vioscare.gecko.backgroundlab'
   minSdk 23
   targetSdk 32
-  versionCode 6
-  versionName '1.0.5'
+  versionCode 7
+  versionName '1.0.6'
  }
 }
 dependencies { implementation 'org.mozilla.geckoview:geckoview:128.0.20240704121409' }
