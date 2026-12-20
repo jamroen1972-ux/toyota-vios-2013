@@ -140,3 +140,6 @@ User reported 5% continuous Live attenuation made music inaudible even at reques
 
 ### R6.3.191 speech-onset ducking trial
 Adaptive microphone RMS threshold (two consecutive buffers), 2s hold, 5% duck during detected activity and AI playback, normal user volume otherwise. This is an energy heuristic, not speech/music separation; music may falsely trigger or quiet speech may be missed. Existing mic echo cancellation and memory unchanged. Deployment and device testing pending.
+
+### R6.3.192 rollback of RMS onset trial
+User reported repeated music volume oscillation and bottom-screen stutter in 191. Removed RMS onset heuristic, restored response-only ducking from 190. Screen stutter cause not verified; user speech ducking remains unresolved. No memory changes. Deployment/device testing pending.
