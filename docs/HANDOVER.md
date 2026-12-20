@@ -116,3 +116,6 @@ Commit 63528172073929b5f84a28c507609fc32d3ab261 fixes R182 fallback incorrectly 
 
 ### 1.0.8 download checkpoint
 1.0.7 #39 succeeded per user screenshot. Native 1.0.8 commit 382047bc2fc56fa3a9b2bb026911357706c3f456 adds ContentDelegate external response, ACTION_CREATE_DOCUMENT, stream copy, open/share dialog after successful write. Build head d9f4ffcb3e21a5e28adcfaa83d85250f2fa5fc53. Blob callback, PDF generation/print, cancellation/partial files, actual device tests remain unverified. No memory schema changes. Temporary debug signing remains.
+
+### Report fallback R6.3.184
+1.0.8 build #42 succeeded per user screenshot. Main f0e52c10282c16ccd04d36ea9973876a7f11e000 preserves PWA popup print and routes native report to HTML download using existing report filters. This is HTML, not PDF; native PDF/printing and blob download runtime remain unverified. No new APK needed for this web-only change. No memory changes.
