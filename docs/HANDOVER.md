@@ -80,3 +80,6 @@ User requests collecting all issues before one APK download (slow connection). D
 - [ ] Actual destination verification, no substitution when not found; Chat/Live shared memory and vehicle alert data audit; previous prompt-only change not sufficient.
 - [ ] Preserve branded icon/name, no BG button, clear Gecko audio, existing Nicha persona and one-minute proactive conversation (user reports still working), Maps launch/PiP, cloud and vehicle data. Audit every screen and test on phone, head unit where installable, and browser regression. Head unit APK installation remains unresolved.
 - [ ] Verify build, deployment and runtime separately; report outstanding limitations, update handover before sending final APK link. Do not claim test pass without evidence.
+
+### Additional 1.0.6 user test — parts/shop directory
+User reports tapping telephone numbers in the automatically generated parts and repair shop directory does not open dialer. Shopee shop links and Google Maps navigation buttons open successfully (interpreted from user report; confirm if needed). Include directory phone links in centralized ACTION_DIAL acceptance tests; preserve working external shop and navigation links. No app code or APK changes authorized yet.
