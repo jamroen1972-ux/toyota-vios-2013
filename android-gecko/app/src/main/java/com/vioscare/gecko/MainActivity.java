@@ -19,6 +19,7 @@ public class MainActivity extends Activity {
  private static final String HOME="https://vioscare.jamroen1972.workers.dev/";
  @Override public void onCreate(Bundle state) {
   super.onCreate(state);
+  getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xff20242b));
   GeckoView view=new GeckoView(this);
   setContentView(view);
   if(runtime==null) runtime=GeckoRuntime.create(getApplicationContext());
@@ -26,7 +27,10 @@ public class MainActivity extends Activity {
   session.setPermissionDelegate(new GeckoSession.PermissionDelegate(){
    @Override public void onAndroidPermissionsRequest(GeckoSession s,String[] permissions,Callback callback){
     if(pending!=null){callback.reject();return;}
-    pending=callback; requestPermissions(permissions,42);
+    java.util.ArrayList<String> missing=new java.util.ArrayList<>();
+    for(String permission:permissions)if(checkSelfPermission(permission)!=PackageManager.PERMISSION_GRANTED)missing.add(permission);
+    if(missing.isEmpty()){callback.grant();return;}
+    pending=callback; requestPermissions(missing.toArray(new String[0]),42);
    }
    @Override public GeckoResult<Integer> onContentPermissionRequest(GeckoSession s, ContentPermission permission){
     android.net.Uri uri=android.net.Uri.parse(permission.uri);
@@ -132,9 +136,9 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.8");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.9");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
- private void immersive(){getWindow().getDecorView().setSystemUiVisibility(4102);}
+ private void immersive(){View decor=getWindow().getDecorView();if(decor.getSystemUiVisibility()!=4102)decor.setSystemUiVisibility(4102);}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus) immersive();}
  @Override public void onRequestPermissionsResult(int code,String[] p,int[] results){
   super.onRequestPermissionsResult(code,p,results);
