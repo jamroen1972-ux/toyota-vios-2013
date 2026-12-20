@@ -22,8 +22,8 @@ android {
   applicationId 'com.vioscare.gecko.backgroundlab'
   minSdk 23
   targetSdk 32
-  versionCode 8
-  versionName '1.0.7'
+  versionCode 9
+  versionName '1.0.8'
  }
 }
 dependencies { implementation 'org.mozilla.geckoview:geckoview:128.0.20240704121409' }
