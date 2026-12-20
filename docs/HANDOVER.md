@@ -166,3 +166,7 @@ Branch experimental/vios-k-gecko-native-maps. MainActivity commit 20a5c4cdc7e380
 
 ## Latest user acceptance — 2026-12-20
 User reports R6.3.194 improved conversation while music plays; pausing music during unclear conversation and resuming by command is acceptable. Preserve 50% assistant-speaking duck and no automatic user-speech duck. After native 1.0.9 experiment, user reports GPS-related visual flicker gone (installed APK version not explicitly confirmed). User also reports configured automatic Live reconnection works upon return; this is not evidence of continuous background microphone capture. Preserve reconnect behavior. Do not reopen these fixes without a regression or explicit request. Verify actual deployed web/APK versions before changes. Native signing remains temporary. Next account must read this handover, inspect actual branch heads and update this file after each change.
+
+
+## R6.3.197 shared native calendar polish
+Commit 7d081109352cbe0e899b8c7feec6db65d6149d1b updates shared native date picker: centered month/year and weekdays, flat buttons, today and selected indicators, Today shortcut, balanced footer. Preserves Gregorian ISO storage, Buddhist year display, min/max and required clear behavior, existing input/change dispatch. Select picker unchanged. No APK/audio/GPS/memory changes. Deployment and device QA pending; test month/year navigation, today, min/max, clear, cancel, save and reopen across forms.
