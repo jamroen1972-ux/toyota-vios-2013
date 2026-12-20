@@ -65,3 +65,6 @@ User rejected BG after white screen and no continuity. Native final commit e2265
 
 ## Native 1.0.5
 User rejected BG due to white screen and no continuous playback. Removed BG overlay, service manifest registration and forced lifecycle activation; kept Maps and AI launch handlers. Package unchanged from 1.0.4, temporary debug signing remains; permanent signing not configured. Final icon commit eb8ebc0df587b2a343d3a748d2adc4258be0adf2 uses existing icon-192.png copied by workflow into mipmap-xxxhdpi and manifest label ViosCare. Main R6.3.179 a897ee98567c73b58774c8f6419b6db59d9265fc strengthens Live destination instructions and extends resume UA gate; actual place validation, shared memory audit and deployment not verified. No silent APK update implemented. Build/runtime pending.
+
+## R6.3.180 AI settings
+Replaced native select interaction inside AI settings dialog with in-page choice buttons, preserving original select values and dispatching input/change events. Refresh labels on open and after settings clicks. Native Gecko shell lacks PromptDelegate. Existing preview/save/reset/switch handlers unchanged; device testing and Cloudflare deployment verification pending. No APK change.
