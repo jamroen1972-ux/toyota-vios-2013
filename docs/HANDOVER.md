@@ -182,3 +182,7 @@ User screenshot confirms the new 24-hour time picker is displayed on the actual 
 
 ## Native 1.0.10 navigation ghost experiment
 User approved removing noninteractive bottom Android navigation symbols. Root cause not confirmed. Experimental native branch commit 37b3ebc270c787f40a1f5391131a43b6a4d40c6c uses WindowInsetsController on API30+, legacy immersive flags below, reapplies on resume and focus; UA compatibility deliberately remains 1.0.9 (8b443757b155321db8f373d10eb8357abe8197ef) because R6.3.198 reconnect regex excludes 1.0.10. Gradle versionCode11/name1.0.10 and debug artifact label head 95d98fd0197a36f2349f779b04b458e817cede1f. Web unchanged. Build and device QA pending; verify bottom symbols, swipe recovery, back/home, keyboard, Maps return and Live reconnect. Temporary debug signing; back up before installation and do not uninstall if signature mismatch without migration plan.
+
+
+### Native 1.0.10 follow-up — 2026-12-20
+User confirms installing APK 1.0.10. PWA shows functional Android navigation buttons; APK hides them and buttons are nonfunctional, but user sees faint residual symbols on physical display. Submitted APK screenshots do not visibly show the residual symbols. Physical display image retention is a hypothesis, not confirmed. User agreed to retain APK 1.0.10 and web R6.3.198 and stop further code changes pending observation. Do not reopen or rebuild for this issue without new evidence or user request.
