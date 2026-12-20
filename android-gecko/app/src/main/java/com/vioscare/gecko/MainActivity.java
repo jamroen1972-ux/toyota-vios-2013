@@ -33,13 +33,23 @@ public class MainActivity extends Activity {
   session.setNavigationDelegate(new GeckoSession.NavigationDelegate(){
    @Override public GeckoResult<AllowOrDeny> onLoadRequest(GeckoSession s, LoadRequest request){
     String raw=request.uri;
-    if(raw==null || !raw.startsWith("intent:")) return GeckoResult.fromValue(AllowOrDeny.ALLOW);
+    if(raw==null) return GeckoResult.fromValue(AllowOrDeny.ALLOW);
+    android.net.Uri incoming=android.net.Uri.parse(raw);
+    boolean directions="https".equals(incoming.getScheme()) && "www.google.com".equals(incoming.getHost()) && (incoming.getPort()==-1 || incoming.getPort()==443) && "/maps/dir/".equals(incoming.getPath()) && "1".equals(incoming.getQueryParameter("api")) && "navigate".equals(incoming.getQueryParameter("dir_action"));
+    if(!directions && !raw.startsWith("intent:")) return GeckoResult.fromValue(AllowOrDeny.ALLOW);
     try{
      android.net.Uri origin=android.net.Uri.parse(request.triggerUri==null?"":request.triggerUri);
      if(!"https".equals(origin.getScheme()) || !"vioscare.jamroen1972.workers.dev".equals(origin.getHost()) || (origin.getPort()!=-1 && origin.getPort()!=443)) return GeckoResult.fromValue(AllowOrDeny.DENY);
-     android.content.Intent parsed=android.content.Intent.parseUri(raw,android.content.Intent.URI_INTENT_SCHEME);
-     android.net.Uri data=parsed.getData();
-     if(!"com.google.android.apps.maps".equals(parsed.getPackage()) || data==null) return GeckoResult.fromValue(AllowOrDeny.DENY);
+     android.net.Uri data;
+     if(directions){
+      String dest=incoming.getQueryParameter("destination");
+      if(dest==null || dest.trim().isEmpty() || dest.length()>250) return GeckoResult.fromValue(AllowOrDeny.DENY);
+      data=android.net.Uri.parse("google.navigation:q="+android.net.Uri.encode(dest.trim())+"&mode=d");
+     }else{
+      android.content.Intent parsed=android.content.Intent.parseUri(raw,android.content.Intent.URI_INTENT_SCHEME);
+      data=parsed.getData();
+      if(!"com.google.android.apps.maps".equals(parsed.getPackage()) || data==null) return GeckoResult.fromValue(AllowOrDeny.DENY);
+     }
      boolean navigation="google.navigation".equals(data.getScheme()) && data.getSchemeSpecificPart().startsWith("q=");
      boolean map="https".equals(data.getScheme()) && "maps.google.com".equals(data.getHost()) && "/maps".equals(data.getPath());
      if(!navigation && !map) return GeckoResult.fromValue(AllowOrDeny.DENY);
@@ -50,7 +60,7 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.2");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.3");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
  private void immersive(){getWindow().getDecorView().setSystemUiVisibility(4102);}
  @Override public void onWindowFocusChanged(boolean focus){super.onWindowFocusChanged(focus);if(focus) immersive();}
