@@ -131,3 +131,6 @@ User confirmed date controls work; calendar aesthetics deferred. YouTube leaked 
 
 ### R6.3.188 Live transcript guard
 Commit 53ef3b7c1fe07992905380d1a3366055da323e86 adds conservative Thai transcript guard for music/maps/place search/AI app actions, retaining transcript across tool calls until turn complete. Missing or foreign-only letter transcripts blocked; mixed Thai or misrecognized Thai may still pass; valid English-only commands or early tool calls may be blocked. Prompt asks repeat rather than guess. Fallback TTS only when zero primary audio seconds, checks active session and playback before speaking. Ducking and memory unchanged. Deployment/runtime unverified; user prefers gradual adjustments.
+
+### R6.3.189 audio isolation trial
+User confirms Thai transcription accurate without music, poor with music; repeat request works. Reduce Live listening music to 5% of user volume, mute during AI response, restore on stop; effective zero uses player mute. No memory or microphone changes. This is a conservative attenuation trial, not verified echo cancellation; runtime/deployment pending.
