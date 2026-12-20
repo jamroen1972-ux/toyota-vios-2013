@@ -83,3 +83,6 @@ User requests collecting all issues before one APK download (slow connection). D
 
 ### Additional 1.0.6 user test — parts/shop directory
 User reports tapping telephone numbers in the automatically generated parts and repair shop directory does not open dialer. Shopee shop links and Google Maps navigation buttons open successfully (interpreted from user report; confirm if needed). Include directory phone links in centralized ACTION_DIAL acceptance tests; preserve working external shop and navigation links. No app code or APK changes authorized yet.
+
+### Additional 1.0.6 user test — global date and category controls
+User confirms date/category controls fail across screenshots, not only reports. Explicit acceptance coverage: vehicle first registration, tax renewal/expiry, compulsory insurance expiry, inspection dates, LPG tank manufacture/install/replacement/test dates and next inspection, repair/fuel entry dates, report and AI export date ranges, all category/output selects. Audit all date/select controls centrally, including dynamic forms; preserve existing stored dates, validation, optional empty values, input/change events and alert calculations. Verify actual selection, save and reload on Android. Screenshots are evidence of affected screens, not proof every individual control failed. No application changes or APK build yet.
