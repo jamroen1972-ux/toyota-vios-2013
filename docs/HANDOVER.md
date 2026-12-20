@@ -150,3 +150,7 @@ User approved normal music during listening, 50% of selected base volume during 
 
 ## R6.3.194 audio capture comparison
 User confirmed Drama Chat V13 can converse with music. Compared drama-chat-v13 src/app.js capture with ViosCare R6.3.193. Commit 20a547f80f651560aa5092d4132e44861ffededb changes buffer 4096→2048, averages input samples for PCM16k, skips capture frames when WebSocket backlog exceeds 262144 bytes. Preserves existing mic constraints, assistant speaking mute, 50% ducking, memory and data. No APK changes. Runtime/deploy not verified; music interference and command routing remain open. Test same device/song with Live on/off and Thai speech; do not claim echo separation solved.
+
+
+## R6.3.195 startup visual jitter
+User reports lower chat area flickers only while starting Live/GPS, then stable. Native picker observer previously rescanned on unrelated DOM mutations and wrote button disabled/hidden even when unchanged. Commit 97226aaf96a563c63f2ec787064271d667d88c96 makes writes idempotent and filters mutations to select/date controls and option changes. No changes to audio R6.3.194, GPS, memory, chat styling or APK. Hypothesis only; deploy and device runtime unverified. Test Live startup with YouTube open and date/select controls regression.
