@@ -35,6 +35,6 @@ jobs:
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: ViosCare-1.0.9-test-debug
+          name: ViosCare-1.0.10-test-debug
           path: android-gecko/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
