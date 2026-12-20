@@ -3,11 +3,11 @@ android {
  namespace 'com.vioscare.gecko'
  compileSdk 35
  defaultConfig {
-  applicationId 'com.vioscare.gecko.mapslab'
+  applicationId 'com.vioscare.gecko.backgroundlab'
   minSdk 23
   targetSdk 32
-  versionCode 4
-  versionName '1.0.3'
+  versionCode 5
+  versionName '1.0.4'
  }
 }
 dependencies { implementation 'org.mozilla.geckoview:geckoview:128.0.20240704121409' }
