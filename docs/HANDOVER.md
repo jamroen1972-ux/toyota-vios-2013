@@ -154,3 +154,7 @@ User confirmed Drama Chat V13 can converse with music. Compared drama-chat-v13 s
 
 ## R6.3.195 startup visual jitter
 User reports lower chat area flickers only while starting Live/GPS, then stable. Native picker observer previously rescanned on unrelated DOM mutations and wrote button disabled/hidden even when unchanged. Commit 97226aaf96a563c63f2ec787064271d667d88c96 makes writes idempotent and filters mutations to select/date controls and option changes. No changes to audio R6.3.194, GPS, memory, chat styling or APK. Hypothesis only; deploy and device runtime unverified. Test Live startup with YouTube open and date/select controls regression.
+
+
+## R6.3.196 native startup viewport
+User reports two brief white flashes on first Live startup even without YouTube, during GPS status. Commit 5066731ef1838d5ea2553586c0892212864b9999 temporarily fixes body height to measured pre-start height on native fixed chat, releases on setup complete or stop, avoids identical status text writes. No audio/GPS/memory changes. Hypothesis not confirmed; test first cold start, cancellation, error and keyboard. Deploy/runtime unverified.
