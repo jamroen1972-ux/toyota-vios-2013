@@ -128,3 +128,6 @@ User confirmed 1.0.8 profile photo, download, memory, YouTube play/pause, place 
 
 ### R6.3.187 audio coexistence
 User confirmed date controls work; calendar aesthetics deferred. YouTube leaked into Live mic and caused false commands, no ducking and stutter. Central duck factor 0.15 during Live listening, 0.05 during AI playback, 1 on stop, preserves requested volume; applied only when factor changes. Conservative continuous Live attenuation rather than unreliable speech detection over music. Existing echo cancellation and mic gating retained. No memory changes. Runtime and stutter/false-trigger resolution unverified.
+
+### R6.3.188 Live transcript guard
+Commit 53ef3b7c1fe07992905380d1a3366055da323e86 adds conservative Thai transcript guard for music/maps/place search/AI app actions, retaining transcript across tool calls until turn complete. Missing or foreign-only letter transcripts blocked; mixed Thai or misrecognized Thai may still pass; valid English-only commands or early tool calls may be blocked. Prompt asks repeat rather than guess. Fallback TTS only when zero primary audio seconds, checks active session and playback before speaking. Ducking and memory unchanged. Deployment/runtime unverified; user prefers gradual adjustments.
