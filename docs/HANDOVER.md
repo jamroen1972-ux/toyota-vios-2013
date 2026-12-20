@@ -110,3 +110,6 @@ Resume existing code, no restart or repeated approvals. Stage 1: verify/fix glob
 
 ### Stage 1 calendar correction
 Commit 63528172073929b5f84a28c507609fc32d3ab261 fixes R182 fallback incorrectly inserted into print HTML template, relocates to actual document end, adds Thai month/Buddhist year calendar with ISO Gregorian storage and min/max checks, dynamic select refresh and detached control cleanup. Not runtime tested; repair history and all form acceptance still open. No APK delivery.
+
+### Incremental APK releases approved
+1.0.6 debug build #36 run 50608647364 succeeded (user screenshot), runtime untested. User approved temporary signing and incremental builds, preserve previous artifact. 1.0.7 adds central Gecko FilePrompt ACTION_OPEN_DOCUMENT, MIME/multiple selection and activity result handling (81a09797b375b0e1d6b2482d62ba17bdc243b352), version/workflow 64093d0bff2795c63ccf2cd748042e0b103f1b4d. Build/runtime pending. Downloads/share, memory, navigation, update and permanent signing remain open. Backup local data before uninstall; do not assume cloud covers all memory.
