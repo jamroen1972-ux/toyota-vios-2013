@@ -104,3 +104,6 @@ Main commits 5095b354d86f79d832c5c8cd5a9b51a4737b6124 and 72feeb18c75236ba7d4e15
 
 ### Release workflow checkpoint
 Native branch b6a75b1918e445bf6dfe05d88c5f3dce7ba02437 changes workflow to assembleRelease, requires VIOS_KEYSTORE_BASE64 and password/alias secrets, verifies APK with apksigner before upload. No secrets provisioned or verified; build expected to fail if missing. No release artifact authorized until remaining acceptance backlog is complete. User must provision a permanent keystore securely; do not commit key material. Existing 1.0.5 remains installed.
+
+### Staged completion plan (user requested)
+Resume existing code, no restart or repeated approvals. Stage 1: verify/fix global form fallback, proper calendar, dynamic selects and repair history controls. Stage 2: native file picker and tel links. Stage 3: actual download persistence, JSON/PDF/AI export, share/open confirmation. Stage 4: navigation ghost/insets, YouTube and Live regressions, shared alerts/memory and destination verification. Stage 5: permanent signing secret provisioning, updater, version/cache checks, build and device acceptance. No intermediate APK delivery; preserve existing data and package. Mark each stage complete only with evidence; distinguish code changes, build and runtime tests. All prior acceptance items remain in scope.
