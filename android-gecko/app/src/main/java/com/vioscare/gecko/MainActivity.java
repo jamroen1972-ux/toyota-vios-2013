@@ -44,6 +44,13 @@ public class MainActivity extends Activity {
    }
   });
   session.setNavigationDelegate(new GeckoSession.NavigationDelegate(){
+   @Override public GeckoResult<GeckoSession> onNewSession(GeckoSession s,String uri){
+    android.net.Uri u=android.net.Uri.parse(uri==null?"":uri);
+    if("https".equals(u.getScheme()) && u.getHost()!=null && u.getUserInfo()==null){
+     runOnUiThread(()->{try{Intent external=new Intent(Intent.ACTION_VIEW,u);external.addCategory(Intent.CATEGORY_BROWSABLE);startActivity(external);}catch(android.content.ActivityNotFoundException e){Toast.makeText(MainActivity.this,"ไม่พบแอปสำหรับเปิดลิงก์",Toast.LENGTH_LONG).show();}});
+    }
+    return GeckoResult.fromValue(null);
+   }
    @Override public GeckoResult<AllowOrDeny> onLoadRequest(GeckoSession s, LoadRequest request){
     String raw=request.uri;
     if(raw==null) return GeckoResult.fromValue(AllowOrDeny.ALLOW);
