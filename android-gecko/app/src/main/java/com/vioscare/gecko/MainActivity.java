@@ -136,7 +136,7 @@ public class MainActivity extends Activity {
     return GeckoResult.fromValue(AllowOrDeny.DENY);
    }
   });
-  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.10");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
+  session.open(runtime); view.setSession(session); session.getUserAgent().accept(ua->{session.getSettings().setUserAgentOverride(ua+" ViosCareNative/1.0.9");session.loadUri(HOME);},error->{session.loadUri(HOME);}); immersive();
  }
  private void immersive(){
   if(Build.VERSION.SDK_INT>=30){
