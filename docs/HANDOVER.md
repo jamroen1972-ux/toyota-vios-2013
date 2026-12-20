@@ -170,3 +170,7 @@ User reports R6.3.194 improved conversation while music plays; pausing music dur
 
 ## R6.3.197 shared native calendar polish
 Commit 7d081109352cbe0e899b8c7feec6db65d6149d1b updates shared native date picker: centered month/year and weekdays, flat buttons, today and selected indicators, Today shortcut, balanced footer. Preserves Gregorian ISO storage, Buddhist year display, min/max and required clear behavior, existing input/change dispatch. Select picker unchanged. No APK/audio/GPS/memory changes. Deployment and device QA pending; test month/year navigation, today, min/max, clear, cancel, save and reopen across forms.
+
+
+## R6.3.198 shared native time picker
+User confirmed R6.3.197 calendar appearance on device; fuel time field still showed native --:--. Approved shared 24-hour picker. Commit 6dd38e5f84bd5ee1f13f20fe30997d9fad4d4730 extends native-only picker to input[type=time], preserves HH:mm storage and input/change events, existing value or current local time on open, hour/minute wrap, current time, cancel, confirm and optional clear; validates via detached input. No native APK rebuild or audio/GPS/YouTube/memory changes. Cache bumped. Deployment and device QA pending; test save/reopen, cancel, clear, midnight and landscape.
