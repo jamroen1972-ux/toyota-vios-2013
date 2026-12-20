@@ -26,6 +26,6 @@ jobs:
         working-directory: android-gecko
       - uses: actions/upload-artifact@v4
         with:
-          name: Vios-K-Gecko-1.0.4-background
+          name: Vios-K-Gecko-1.0.5
           path: android-gecko/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
