@@ -143,3 +143,6 @@ Adaptive microphone RMS threshold (two consecutive buffers), 2s hold, 5% duck du
 
 ### R6.3.192 rollback of RMS onset trial
 User reported repeated music volume oscillation and bottom-screen stutter in 191. Removed RMS onset heuristic, restored response-only ducking from 190. Screen stutter cause not verified; user speech ducking remains unresolved. No memory changes. Deployment/device testing pending.
+
+### R6.3.193 approved manual music volume
+User approved normal music during listening, 50% of selected base volume during Nicha speech, 500ms stepped restoration, no mic-trigger ducking. Existing base volume commands retained; failure message distinguishes base from actual output. No memory changes. Mic/music isolation remains separate unresolved issue; deployment/device test pending.
