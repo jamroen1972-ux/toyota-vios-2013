@@ -125,3 +125,6 @@ YouTube 19c641488035d61ea77aab4b348ddcd5d5bb8319 verifies pause/resume state, re
 
 ### R6.3.186 date-only fix
 User confirmed 1.0.8 profile photo, download, memory, YouTube play/pause, place search and Maps work. All date controls failed. Root cause: global fallback tested el.size>1 on HTMLInputElement (default size 20), skipping dates; restrict size/multiple guard to SELECT. Commit 2a303e7361554dc38a17b2dfb59b5390a2bb543b covers 29 static date inputs plus dynamic controls, Thai Buddhist display, disabled attribute refresh. No changes to memory or other subsystems. Deployment/device test pending.
+
+### R6.3.187 audio coexistence
+User confirmed date controls work; calendar aesthetics deferred. YouTube leaked into Live mic and caused false commands, no ducking and stutter. Central duck factor 0.15 during Live listening, 0.05 during AI playback, 1 on stop, preserves requested volume; applied only when factor changes. Conservative continuous Live attenuation rather than unreliable speech detection over music. Existing echo cancellation and mic gating retained. No memory changes. Runtime and stutter/false-trigger resolution unverified.
