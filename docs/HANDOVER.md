@@ -158,3 +158,7 @@ User reports lower chat area flickers only while starting Live/GPS, then stable.
 
 ## R6.3.196 native startup viewport
 User reports two brief white flashes on first Live startup even without YouTube, during GPS status. Commit 5066731ef1838d5ea2553586c0892212864b9999 temporarily fixes body height to measured pre-start height on native fixed chat, releases on setup complete or stop, avoids identical status text writes. No audio/GPS/memory changes. Hypothesis not confirmed; test first cold start, cancellation, error and keyboard. Deploy/runtime unverified.
+
+
+## Native APK 1.0.9 startup flash experiment
+Branch experimental/vios-k-gecko-native-maps. MainActivity commit 20a5c4cdc7e380ea8c9e1ff6c0560998cc7571df: dark window background, avoid redundant immersive flags, grant already-held Android permissions without requesting again, UA 1.0.9. Gradle versionCode10 commit d9fd4599011e7ecc04023ccbdcb1dd89e59f0918; artifact label commit a2d35e21f1f05cc96685f6878eeae7a794f9a15f. Same package and Gecko engine; debug signing remains temporary, may require uninstall/reinstall after backup. Build and device QA not yet confirmed. Test cold Live startup, mic/GPS, keyboard, maps and download. Root cause unconfirmed; web R6.3.196 unchanged.
