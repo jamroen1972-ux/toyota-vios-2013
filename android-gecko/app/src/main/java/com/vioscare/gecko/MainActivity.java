@@ -68,6 +68,13 @@ public class MainActivity extends Activity {
      }else{
       android.content.Intent parsed=android.content.Intent.parseUri(raw,android.content.Intent.URI_INTENT_SCHEME);
       data=parsed.getData();
+      String pkg=parsed.getPackage();
+      String host="com.openai.chatgpt".equals(pkg)?"chatgpt.com":"com.anthropic.claude".equals(pkg)?"claude.ai":"com.google.android.apps.bard".equals(pkg)?"gemini.google.com":"com.deepseek.chat".equals(pkg)?"chat.deepseek.com":null;
+      if(host!=null && data!=null && "https".equals(data.getScheme()) && host.equals(data.getHost()) && data.getUserInfo()==null && (data.getPort()==-1||data.getPort()==443)){
+       final android.net.Uri target=android.net.Uri.parse("https://"+host+"/");
+       runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,target).setPackage(pkg));}catch(android.content.ActivityNotFoundException e){try{startActivity(new Intent(Intent.ACTION_VIEW,target).addCategory(Intent.CATEGORY_BROWSABLE));}catch(android.content.ActivityNotFoundException ex){Toast.makeText(this,"ไม่พบแอปสำหรับเปิดลิงก์",Toast.LENGTH_LONG).show();}}});
+       return GeckoResult.fromValue(AllowOrDeny.DENY);
+      }
       if(!"com.google.android.apps.maps".equals(parsed.getPackage()) || data==null) return GeckoResult.fromValue(AllowOrDeny.DENY);
      }
      boolean navigation="google.navigation".equals(data.getScheme()) && data.getSchemeSpecificPart().startsWith("q=");
