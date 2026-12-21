@@ -186,3 +186,7 @@ User approved removing noninteractive bottom Android navigation symbols. Root ca
 
 ### Native 1.0.10 follow-up — 2026-12-20
 User confirms installing APK 1.0.10. PWA shows functional Android navigation buttons; APK hides them and buttons are nonfunctional, but user sees faint residual symbols on physical display. Submitted APK screenshots do not visibly show the residual symbols. Physical display image retention is a hypothesis, not confirmed. User agreed to retain APK 1.0.10 and web R6.3.198 and stop further code changes pending observation. Do not reopen or rebuild for this issue without new evidence or user request.
+
+
+## R6.3.199 alert rotation
+User reports Live incorrectly says no alerts until prompted for tax, while dashboard has four. Approved frequency and rotation. Main 31e436a7820498ab33a48eb3c8377e85134df87a adds live get_vehicle_alerts tool using collectVehicleAlerts, initial activeAlerts snapshot, explicit query independent of automatic quota, consent checks, natural (1–3/item/day by urgency), fixed (1–10/item/day), once default preserving existing preference. Lowest daily count first then urgency, 2 min global and 1 hour repeat spacing, legacy daily ledger migration, profile save. No APK changes. Deploy/runtime not verified; test all four alerts on explicit Live request, rotation, consent, persistence and text mode. Sound awareness is separate next stage, not implemented. Exact historical change date not investigated.
